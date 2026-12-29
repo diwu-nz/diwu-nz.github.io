@@ -427,7 +427,7 @@ main>[id]{scroll-margin-top:calc(var(--mobile-nav-height,75px) + 16px)}
 .mint-portrait-frame::before{content:"";position:absolute;inset:15% -4% -4% 15%;border:1px solid #77c6a1;border-radius:30% 45% 23% 37%;z-index:-1}
 .mint-portrait-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:32% 16% 30% 16%;border:5px solid #fff;box-shadow:0 16px 34px #0f654628}
 #intro .hero-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:transparent;margin:22px 0 0;padding:0;border:0;border-radius:0}
-#intro .hero-metrics>div{background:#f5faf7;border:1px solid #e2eee6;border-radius:12px;padding:22px}
+#intro .hero-metrics>div{background:#f5faf7;border:1.5px solid #91c7ad;border-radius:12px;padding:22px}
 #intro .hero-metrics dt{font-size:clamp(36px,4.1vw,58px);color:#087b5b;line-height:1.2;letter-spacing:-.05em}
 #intro .hero-metric-unit{font-size:clamp(15px,1.6vw,23px);color:#087b5b}
 #intro .hero-metrics dd{font-size:14px;color:#4b665b;margin:9px 0 0}
@@ -532,6 +532,101 @@ main>section.detail{padding:24px 0 35px}
 #work .cost-preview b.numeric-highlight{font-size:clamp(34px,4vw,52px);line-height:1.12}
 #work .cost-preview b.numeric-highlight small{font-size:clamp(12px,1.485vw,19.8px)}
 @media(max-width:500px){#work .cost-preview b.numeric-highlight{font-size:44px}}
+
+/* Mint + lavender — coordinated with Di's Featured portfolio cover. */
+:root{
+  --accent-purple:#7051a5;
+  --purple-ink:#60418e;
+  --purple-light:#f2edf9;
+  --purple-border:#e6dbf1;
+  --purple-soft:#e5dafa;
+}
+/* Broad, soft curves and a white centre; preserve original portrait and layout. */
+#intro .mint-hero-grid{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 58% 70% at 111% -12%,#e7dff7 0 72%,transparent 72.2%),
+    radial-gradient(ellipse 74% 52% at -5% 121%,#f0eaf9 0 80%,transparent 80.3%),
+    radial-gradient(ellipse 74% 108% at 106% 110%,#c8efde 0 79%,transparent 79.2%),
+    linear-gradient(120deg,#ffffff 0%,#fafcfb 48%,#e9f8f1 100%);
+  border-color:#e2ebe8;
+}
+#intro .portfolio-hero h1{color:#243139}
+#intro .portfolio-hero h1::after{
+  content:""; display:block; width:68px; height:3px;
+  border-radius:2px; background:var(--accent-purple); margin:16px 0 20px;
+}
+#intro .mint-role{color:#26363b}
+#intro .mint-role span{color:var(--accent-purple)}
+#intro .mint-portrait-frame{background:#d4f1e3}
+#intro .mint-portrait-frame::before{border-color:#ad97cf}
+#intro .hero-button-secondary{border-color:#d3c2e9;color:var(--purple-ink)}
+#intro .hero-button-secondary:hover{background:var(--purple-light);border-color:var(--accent-purple);color:var(--purple-ink)}
+#intro .mint-about h2{color:var(--ink)}
+#intro .focus-module:nth-child(2) .focus-icon,#intro .focus-module:nth-child(4) .focus-icon{color:var(--accent-purple)}
+/* Procurement stays mint; analytics and AI use lavender to distinguish disciplines. */
+#work .project-card[data-category="business-analysis"] .cost-preview,
+#work .project-card[data-category="ai-procurement"] .cost-preview{
+  background:linear-gradient(137deg,#f4effa,#e4d9f4);color:var(--purple-ink);
+}
+#work .project-card[data-category="business-analysis"] .cost-preview b,
+#work .project-card[data-category="business-analysis"] .cost-preview b small,
+#work .project-card[data-category="ai-procurement"] .cost-preview b,
+#work .project-card[data-category="ai-procurement"] .cost-preview b small{color:var(--purple-ink)}
+#work .project-card:is([data-category="business-analysis"],[data-category="ai-procurement"]) .cost-preview span{color:#67577d}
+#work .project-card:is([data-category="business-analysis"],[data-category="ai-procurement"])>div:last-child>small,
+#work .project-card:is([data-category="business-analysis"],[data-category="ai-procurement"]) .case-link{color:var(--purple-ink)}
+#work .project-card:is([data-category="business-analysis"],[data-category="ai-procurement"]) .tags span{
+  background:var(--purple-light);border-color:var(--purple-border);color:var(--purple-ink);
+}
+#work .project-card:is([data-category="business-analysis"],[data-category="ai-procurement"]):hover{
+  border-color:#c9b5e2;box-shadow:0 8px 20px #60418e12;
+}
+#work .filters button:is([data-kind="business-analysis"],[data-kind="ai-procurement"]){
+  color:var(--purple-ink);border-color:#d9c9ec;
+}
+#work .filters button:is([data-kind="business-analysis"],[data-kind="ai-procurement"])[aria-pressed="true"]{
+  background:var(--accent-purple);border-color:var(--accent-purple);color:white;
+}
+#skills .skill-groups>div:nth-child(2),#skills .skill-groups>div:nth-child(3){
+  background:#fcfaff;border-color:var(--purple-border);
+}
+#skills .skill-groups>div:nth-child(2) .portfolio-chips li,
+#skills .skill-groups>div:nth-child(3) .portfolio-chips li{
+  background:var(--purple-light);border-color:var(--purple-border);color:var(--purple-ink);
+}
+#experience .journey-entry:nth-child(2)::before{background:var(--accent-purple);box-shadow:0 0 0 1px var(--accent-purple)}
+#experience .journey-entry:nth-child(2) .work-meta,
+#experience .journey-entry:nth-child(2) .story-read-more{color:var(--purple-ink)}
+#experience .journey-entry:nth-child(2) .journey-art{background:var(--purple-light);border-color:var(--purple-border)}
+/* Match analytical case-study accents without recoloring evidence charts or screenshots. */
+:is(#capstone-detail,#smart-clinic-detail,#demand-forecasting-detail,#supplier-quotation-ai-detail,#supplier-evaluation-ai-detail,#automated-rfq-detail,#ai-procurement-due-diligence-detail) .case-link,
+:is(#capstone-detail,#smart-clinic-detail,#demand-forecasting-detail,#supplier-quotation-ai-detail,#supplier-evaluation-ai-detail,#automated-rfq-detail,#ai-procurement-due-diligence-detail) .project-links a{color:var(--purple-ink)}
+#capstone-detail .procurement-outcomes{background:var(--purple-light)}
+#capstone-detail .procurement-outcomes>div{border-color:var(--purple-border)}
+#capstone-detail .outcome-value,#capstone-detail .outcome-unit{color:var(--purple-ink)}
+@media(max-width:760px){
+  #intro .mint-hero-grid{
+    background:radial-gradient(ellipse 70% 38% at 110% 4%,#e7dff7 0 75%,transparent 75.2%),
+    radial-gradient(ellipse 100% 48% at -15% 125%,#f0eaf9 0 90%,transparent 90.2%),
+    linear-gradient(150deg,#ffffff,#e1f6eb);
+  }
+  #intro .portfolio-hero h1::after{width:54px;margin:13px 0 15px}
+}
+
+
+/* Individual skill pill outlines, not the surrounding group panels. */
+#skills .portfolio-chips li{border:1.5px solid #91c7ad}
+#skills .skill-groups>div:nth-child(2) .portfolio-chips li,
+#skills .skill-groups>div:nth-child(3) .portfolio-chips li{border:1.5px solid #bca5db}
+
+/* Black text on all skill and project pills; retain category backgrounds and borders. */
+.portfolio-chips li,.tags span,#skills .portfolio-chips li,
+#skills .skill-groups>div:nth-child(2) .portfolio-chips li,
+#skills .skill-groups>div:nth-child(3) .portfolio-chips li,
+#work .project-card:is([data-category="business-analysis"],[data-category="ai-procurement"]) .tags span{color:#000000}
 </style>
 <button id="rail-toggle" aria-controls="portfolio-nav" aria-expanded="true" aria-label="Collapse sidebar">›</button><nav id="portfolio-nav" aria-label="Portfolio"><div class="identity"><strong>Di Wu</strong><span>AI-Enabled, Data-Driven Procurement Professional</span><span>Auckland, New Zealand</span></div><div class="menu"><a href="#intro">About</a><a href="#experience">My Story</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div><div class="social"><a href="https://www.linkedin.com/in/diwu55/">LinkedIn</a><a href="mailto:diwu.od55@gmail.com">Email</a></div></nav><main><header id="intro">
 <div class="mint-hero-grid">
